@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme: Material 3 DayNight with AutoCare Hub colours. -->
+    <style name="Base.Theme.AutoCareHub" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="colorTertiary">@color/brand_teal</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_variant</item>
+        <item name="colorOutline">@color/border</item>
+        <item name="colorOutlineVariant">@color/divider</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+
+        <!-- System bars: the app draws edge-to-edge (required at targetSdk 35+);
+             insets are applied in code (see utils/ViewExtensions.kt). -->
+
+        <!-- Component defaults -->
+        <item name="materialCardViewStyle">@style/Widget.AutoCare.Card</item>
+        <item name="textInputStyle">@style/Widget.AutoCare.TextInput</item>
+        <item name="materialButtonStyle">@style/Widget.AutoCare.Button</item>
+        <item name="toolbarStyle">@style/Widget.AutoCare.Toolbar</item>
+        <item name="chipStyle">@style/Widget.AutoCare.Chip</item>
+    </style>
+
+    <style name="Theme.AutoCareHub" parent="Base.Theme.AutoCareHub" />
+
+    <!-- Theme used by SplashActivity with the AndroidX SplashScreen API. -->
+    <style name="Theme.AutoCareHub.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_navy</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.AutoCareHub.Splash</item>
+    </style>
+
+    <!-- Theme for the branded splash layout shown while the session is checked. -->
+    <style name="Theme.AutoCareHub.Splash" parent="Theme.AutoCareHub">
+        <item name="android:windowBackground">@color/brand_navy</item>
+    </style>
+
+</resources>

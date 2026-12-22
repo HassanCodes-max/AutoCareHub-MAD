@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// =====================================================================
+// AutoCare Hub - Cloud Storage security rules
+// ---------------------------------------------------------------------
+// Files live under users/{uid}/... :
+//   users/{uid}/profile/avatar.jpg
+//   users/{uid}/vehicles/{vehicleId}/photo.jpg
+//   users/{uid}/receipts/{expenseId}.jpg
+// * Only the owner can upload, read or delete their files.
+// * Uploads must be images smaller than 5 MB (the app compresses to JPEG).
+// * Admins may read and delete (used by Admin > Delete user data).
+//   The admin check reads Firestore (cross-service rules).
+// Deploy:  firebase deploy --only storage
+// =====================================================================
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.get('admin', false) == true ||
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    function isValidImage() {
+      return request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+    }
+
+    match /users/{uid}/{allPaths=**} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid) && isValidImage();
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
+    // Everything else is denied.
+  }
+}

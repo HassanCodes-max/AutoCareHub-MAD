@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Admin Dashboard (Screen 25): system statistics, management shortcuts, demo data tools and recent activity. -->
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipe_refresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero_gradient"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/card_padding">
+
+                <ImageView
+                    style="@style/Widget.AutoCare.IconBadge"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_shield" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_md"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.AutoCare.Title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_panel"
+                        android:textColor="@color/text_on_dark" />
+
+                    <TextView
+                        style="@style/Text.AutoCare.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_panel_subtitle"
+                        android:textColor="@color/text_on_dark_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <include
+                android:id="@+id/state"
+                layout="@layout/view_state" />
+
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:orientation="horizontal">
+
+                    <include android:id="@+id/stat_users" layout="@layout/view_stat_card" />
+                    <include android:id="@+id/stat_vehicles" layout="@layout/view_stat_card" />
+                    <include android:id="@+id/stat_providers" layout="@layout/view_stat_card" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <include android:id="@+id/stat_records" layout="@layout/view_stat_card" />
+                    <include android:id="@+id/stat_expenses" layout="@layout/view_stat_card" />
+                    <include android:id="@+id/stat_reminders" layout="@layout/view_stat_card" />
+                </LinearLayout>
+
+                <!-- Management -->
+                <TextView
+                    style="@style/Text.AutoCare.SectionHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_management" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_manage_users"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_manage_users"
+                    app:icon="@drawable/ic_group" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_manage_vehicles"
+                    style="@style/Widget.AutoCare.Button.Tonal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_manage_vehicles"
+                    app:icon="@drawable/ic_car" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_manage_providers"
+                    style="@style/Widget.AutoCare.Button.Tonal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_manage_providers"
+                    app:icon="@drawable/ic_store" />
+
+                <!-- Demo data -->
+                <TextView
+                    style="@style/Text.AutoCare.SectionHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_demo_data" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.AutoCare.Card.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.AutoCare.Body.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/demo_data_explained" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_seed_demo"
+                                style="@style/Widget.AutoCare.Button.Outlined"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/space_xs"
+                                android:layout_weight="1"
+                                android:text="@string/action_seed_demo" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_remove_demo"
+                                style="@style/Widget.AutoCare.Button.Text"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_xs"
+                                android:layout_weight="1"
+                                android:text="@string/action_remove_demo"
+                                android:textColor="@color/error" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Recent activity -->
+                <TextView
+                    style="@style/Text.AutoCare.SectionHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_recent_users" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_recent_users"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+
+                <TextView
+                    style="@style/Text.AutoCare.SectionHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_recent_vehicles" />
+
+                <TextView
+                    android:id="@+id/tv_no_recent_vehicles"
+                    style="@style/Text.AutoCare.Body.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/empty_vehicles_title"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_recent_vehicles"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:indeterminate="true"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

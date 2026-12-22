@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Assistant chat: a reply from the demo assistant (left-aligned bubble with icon). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/space_xs"
+    android:paddingStart="0dp"
+    android:paddingEnd="@dimen/chat_inset_bot"
+    android:paddingBottom="@dimen/space_xs">
+
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_icon_badge"
+        android:contentDescription="@string/cd_assistant"
+        android:padding="6dp"
+        android:src="@drawable/ic_assistant"
+        app:tint="@color/secondary" />
+
+    <TextView
+        android:id="@+id/tv_message"
+        style="@style/Text.AutoCare.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_sm"
+        android:background="@drawable/bg_chat_bot"
+        android:padding="@dimen/space_md"
+        android:textIsSelectable="true" />
+</LinearLayout>

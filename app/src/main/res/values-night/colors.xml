@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark theme overrides: same names, colours tuned for dark surfaces. -->
+<resources>
+    <color name="primary">#8FB4F0</color>
+    <color name="on_primary">#0B1B33</color>
+    <color name="primary_container">#1D3557</color>
+    <color name="on_primary_container">#DCE6F5</color>
+    <color name="secondary">#3CC9C2</color>
+    <color name="on_secondary">#00302E</color>
+    <color name="secondary_container">#0D4744</color>
+    <color name="on_secondary_container">#C9F3F0</color>
+
+    <color name="background">#0B1220</color>
+    <color name="surface">#131C2E</color>
+    <color name="surface_variant">#1C2840</color>
+    <color name="text_primary">#E6EBF2</color>
+    <color name="text_secondary">#9AA8BD</color>
+
+    <color name="success">#4ADE80</color>
+    <color name="success_container">#123524</color>
+    <color name="warning">#FBBF24</color>
+    <color name="warning_container">#3A2C0B</color>
+    <color name="error">#F87171</color>
+    <color name="error_container">#3D1414</color>
+    <color name="info">#60A5FA</color>
+    <color name="info_container">#14284A</color>
+
+    <color name="divider">#26324A</color>
+    <color name="border">#33415C</color>
+    <color name="toolbar_background">#0F1A2C</color>
+    <color name="hero_start">#13315C</color>
+    <color name="hero_end">#0E4F5C</color>
+    <color name="chat_user_bubble">#1D4E89</color>
+    <color name="chat_bot_bubble">#1C2840</color>
+</resources>

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vehicle Details: hero header, specification tiles, cost/service summary, next reminder, recent services, actions. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <include
+            android:id="@+id/state"
+            layout="@layout/view_state" />
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Hero header -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero_gradient"
+                android:padding="@dimen/card_padding">
+
+                <ImageView
+                    android:id="@+id/iv_vehicle"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/vehicle_hero_height"
+                    android:background="@drawable/bg_image_placeholder"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/cd_vehicle_photo"
+                    android:padding="@dimen/space_xs"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_vehicle_name"
+                    style="@style/Text.AutoCare.Headline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:textColor="@color/text_on_dark"
+                    app:layout_constraintEnd_toStartOf="@id/tv_status"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/iv_vehicle" />
+
+                <TextView
+                    android:id="@+id/tv_status"
+                    style="@style/Widget.AutoCare.StatusPill"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_vehicle_name"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/tv_vehicle_name" />
+
+                <TextView
+                    android:id="@+id/tv_registration"
+                    style="@style/Text.AutoCare.Subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/brand_teal_light"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_vehicle_name" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Specification tiles (2 per row, equal width via layout_weight) -->
+            <TextView
+                style="@style/Text.AutoCare.SectionHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_specifications" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <include android:id="@+id/tile_year" layout="@layout/view_info_tile" />
+                <include android:id="@+id/tile_type" layout="@layout/view_info_tile" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <include android:id="@+id/tile_fuel" layout="@layout/view_info_tile" />
+                <include android:id="@+id/tile_transmission" layout="@layout/view_info_tile" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <include android:id="@+id/tile_mileage" layout="@layout/view_info_tile" />
+                <include android:id="@+id/tile_added" layout="@layout/view_info_tile" />
+            </LinearLayout>
+
+            <!-- Summary -->
+            <TextView
+                style="@style/Text.AutoCare.SectionHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_summary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <include android:id="@+id/stat_expenses" layout="@layout/view_stat_card" />
+                <include android:id="@+id/stat_services" layout="@layout/view_stat_card" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_next_reminder"
+                style="@style/Widget.AutoCare.Card.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        style="@style/Widget.AutoCare.IconBadge"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_bell"
+                        app:tint="@color/warning" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_md"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.AutoCare.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_next_reminder" />
+
+                        <TextView
+                            android:id="@+id/tv_next_reminder"
+                            style="@style/Text.AutoCare.Subtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
+                        <TextView
+                            android:id="@+id/tv_next_reminder_due"
+                            style="@style/Text.AutoCare.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Recent services -->
+            <TextView
+                style="@style/Text.AutoCare.SectionHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_service_history" />
+
+            <TextView
+                android:id="@+id/tv_last_service"
+                style="@style/Text.AutoCare.Body.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_xs" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_recent_services"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- Related screens -->
+            <TextView
+                style="@style/Text.AutoCare.SectionHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_related" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_service_records"
+                style="@style/Widget.AutoCare.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/action_view_service_records"
+                app:icon="@drawable/ic_build" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_expenses"
+                style="@style/Widget.AutoCare.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/action_view_expenses"
+                app:icon="@drawable/ic_wallet" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_reminders"
+                style="@style/Widget.AutoCare.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/action_view_reminders"
+                app:icon="@drawable/ic_bell" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_share"
+                style="@style/Widget.AutoCare.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/action_share_vehicle"
+                app:icon="@drawable/ic_share" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_edit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/action_edit"
+                    app:icon="@drawable/ic_edit" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_delete"
+                    style="@style/Widget.AutoCare.Button.Danger"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/action_delete"
+                    app:icon="@drawable/ic_delete" />
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:indeterminate="true"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

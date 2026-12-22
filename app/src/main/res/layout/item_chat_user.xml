@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Assistant chat: a message typed by the user (right-aligned navy bubble). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/chat_inset_user"
+    android:paddingEnd="0dp"
+    android:paddingTop="@dimen/space_xs"
+    android:paddingBottom="@dimen/space_xs">
+
+    <TextView
+        android:id="@+id/tv_message"
+        style="@style/Text.AutoCare.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:background="@drawable/bg_chat_user"
+        android:padding="@dimen/space_md"
+        android:textColor="@color/text_on_dark"
+        android:textIsSelectable="true" />
+</FrameLayout>

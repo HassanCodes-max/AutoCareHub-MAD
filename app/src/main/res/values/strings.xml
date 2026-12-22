@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All user-visible text lives here (no hard-coded strings in layouts or Kotlin). -->
+<resources>
+    <!-- App -->
+    <string name="app_name">AutoCare Hub</string>
+    <string name="app_tagline">Smart vehicle maintenance, expenses and reminders</string>
+    <string name="team_credit">Team AutoSync - IST Islamabad - Mobile Application Development</string>
+    <string name="version_label">Version %1$s</string>
+    <string name="currency_prefix">Rs</string>
+    <string name="unit_km">km</string>
+    <string name="placeholder_dash">-</string>
+    <string name="not_set">Not set</string>
+    <string name="not_recorded">Not recorded</string>
+    <string name="unknown_vehicle">Unknown vehicle</string>
+    <string name="unknown_user">Unknown user</string>
+    <string name="unnamed_user">Unnamed user</string>
+    <string name="no_due_date">No due date</string>
+
+    <!-- Navigation and titles -->
+    <string name="nav_home">Home</string>
+    <string name="nav_vehicles">Vehicles</string>
+    <string name="nav_service">Service</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="title_home">Dashboard</string>
+    <string name="title_my_vehicles">My Vehicles</string>
+    <string name="title_add_vehicle">Add Vehicle</string>
+    <string name="title_edit_vehicle">Edit Vehicle</string>
+    <string name="title_vehicle_details">Vehicle Details</string>
+    <string name="title_service_history">Service History</string>
+    <string name="title_add_record">Add Service Record</string>
+    <string name="title_edit_record">Edit Service Record</string>
+    <string name="title_record_details">Service Record</string>
+    <string name="title_expenses">Expenses</string>
+    <string name="title_expense_history">Expense History</string>
+    <string name="title_add_expense">Add Expense</string>
+    <string name="title_edit_expense">Edit Expense</string>
+    <string name="title_expense_details">Expense Details</string>
+    <string name="title_reminders">Reminders</string>
+    <string name="title_add_reminder">Add Reminder</string>
+    <string name="title_edit_reminder">Edit Reminder</string>
+    <string name="title_reminder_details">Reminder Details</string>
+    <string name="title_providers">Service Providers</string>
+    <string name="title_provider_details">Provider Details</string>
+    <string name="title_add_provider">Add Provider</string>
+    <string name="title_edit_provider">Edit Provider</string>
+    <string name="title_assistant">Care Assistant</string>
+    <string name="title_profile">My Profile</string>
+    <string name="title_edit_profile">Edit Profile</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_admin">Admin Panel</string>
+    <string name="title_user_management">User Management</string>
+    <string name="title_user_details">User Details</string>
+    <string name="title_admin_vehicles">All Vehicles</string>
+    <string name="title_admin_providers">Manage Providers</string>
+    <string name="title_reset_password">Reset password</string>
+    <string name="title_delete_vehicle">Delete vehicle?</string>
+    <string name="title_delete_record">Delete service record?</string>
+    <string name="title_delete_expense">Delete expense?</string>
+    <string name="title_delete_reminder">Delete reminder?</string>
+    <string name="title_delete_provider">Delete provider?</string>
+
+    <!-- Content descriptions (accessibility) -->
+    <string name="cd_app_logo">AutoCare Hub logo</string>
+    <string name="cd_open_menu">Open navigation menu</string>
+    <string name="cd_navigate_up">Navigate up</string>
+    <string name="cd_open_profile">Open profile</string>
+    <string name="cd_profile_photo">Profile photo</string>
+    <string name="cd_vehicle_photo">Vehicle photo</string>
+    <string name="cd_receipt_photo">Receipt photo</string>
+    <string name="cd_assistant">Care assistant</string>
+    <string name="cd_category_share">%1$s: %2$d percent of spending</string>
+
+    <!-- Auth -->
+    <string name="login_welcome">Welcome back</string>
+    <string name="login_subtitle">Sign in to manage your vehicles</string>
+    <string name="register_title">Create account</string>
+    <string name="register_subtitle">Start tracking maintenance, expenses and reminders</string>
+    <string name="remember_me">Keep me signed in</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="register_link">New here? Create an account</string>
+    <string name="login_link">Already have an account? Sign in</string>
+    <string name="reset_password_message">Enter your account e-mail. Firebase will send you a link to choose a new password.</string>
+    <string name="helper_password">8 or more characters, with at least one letter and one number</string>
+
+    <!-- Actions -->
+    <string name="action_login">Sign in</string>
+    <string name="action_create_account">Create account</string>
+    <string name="action_logout">Log out</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_close">Close</string>
+    <string name="action_send">Send</string>
+    <string name="action_add">Add</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_call">Call</string>
+    <string name="action_directions">Map</string>
+    <string name="action_open_website">Open website</string>
+    <string name="action_view_all">View all</string>
+    <string name="action_add_vehicle">Add vehicle</string>
+    <string name="action_save_vehicle">Save vehicle</string>
+    <string name="action_share_vehicle">Share details</string>
+    <string name="action_view_vehicle">View vehicle</string>
+    <string name="action_choose_photo">Choose photo</string>
+    <string name="action_change_photo">Change photo</string>
+    <string name="action_add_record">Add record</string>
+    <string name="action_save_record">Save record</string>
+    <string name="action_log_service">Log this service</string>
+    <string name="action_view_service_records">Service records</string>
+    <string name="action_add_expense">Add expense</string>
+    <string name="action_save_expense">Save expense</string>
+    <string name="action_attach_receipt">Attach receipt</string>
+    <string name="action_view_expenses">Expenses</string>
+    <string name="action_add_reminder">Add reminder</string>
+    <string name="action_save_reminder">Save reminder</string>
+    <string name="action_mark_completed">Mark completed</string>
+    <string name="action_view_reminders">Reminders</string>
+    <string name="action_back_to_reminders">Back to reminders</string>
+    <string name="action_add_provider">Add provider</string>
+    <string name="action_save_provider">Save provider</string>
+    <string name="action_edit_profile">Edit profile</string>
+    <string name="action_view_profile">View profile</string>
+    <string name="action_save_changes">Save changes</string>
+    <string name="action_change_password">Change password</string>
+    <string name="action_clear_conversation">Clear conversation</string>
+    <string name="action_check_now">Check now</string>
+    <string name="action_test_notification">Test alert</string>
+    <string name="action_show_push_token">Show push token (FCM)</string>
+    <string name="action_about">About AutoCare Hub</string>
+    <string name="action_help">Help and support</string>
+    <string name="action_contact_support">E-mail support</string>
+    <string name="action_manage_users">Manage users</string>
+    <string name="action_manage_vehicles">Manage vehicles</string>
+    <string name="action_manage_providers">Manage service providers</string>
+    <string name="action_seed_demo">Add demo providers</string>
+    <string name="action_remove_demo">Remove demo data</string>
+    <string name="action_delete_user_data">Delete user data</string>
+
+    <!-- Quick actions -->
+    <string name="quick_add_vehicle">Add Vehicle</string>
+    <string name="quick_add_record">Add Record</string>
+    <string name="quick_add_expense">Add Expense</string>
+    <string name="quick_add_reminder">Add Reminder</string>
+    <string name="quick_find_provider">Find Provider</string>
+    <string name="quick_ask_assistant">Ask Assistant</string>
+    <string name="quick_one_week">+1 week</string>
+    <string name="quick_one_month">+1 month</string>
+    <string name="quick_three_months">+3 months</string>
+
+    <!-- Form hints and helpers -->
+    <string name="hint_full_name">Full name</string>
+    <string name="hint_email">E-mail</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_brand">Brand (e.g. Toyota)</string>
+    <string name="hint_model">Model (e.g. Corolla)</string>
+    <string name="hint_registration">Registration number</string>
+    <string name="hint_year">Year</string>
+    <string name="hint_mileage">Mileage (km)</string>
+    <string name="hint_vehicle_type">Vehicle type</string>
+    <string name="hint_fuel_type">Fuel type</string>
+    <string name="hint_transmission">Transmission</string>
+    <string name="hint_vehicle_status">Status</string>
+    <string name="hint_vehicle">Vehicle</string>
+    <string name="hint_service_category">Service type</string>
+    <string name="hint_service_date">Service date</string>
+    <string name="hint_mileage_at_service">Mileage at service (km)</string>
+    <string name="hint_cost">Cost (Rs)</string>
+    <string name="hint_amount">Amount (Rs)</string>
+    <string name="hint_provider_optional">Workshop / provider (optional)</string>
+    <string name="hint_description">Description</string>
+    <string name="hint_description_optional">Description (optional)</string>
+    <string name="hint_notes_optional">Notes (optional)</string>
+    <string name="hint_expense_title">Title</string>
+    <string name="hint_expense_category">Category</string>
+    <string name="hint_date">Date</string>
+    <string name="hint_reminder_title">Reminder title</string>
+    <string name="hint_reminder_category">Reminder type</string>
+    <string name="hint_due_date">Due date</string>
+    <string name="hint_due_mileage">Due at mileage (km, optional)</string>
+    <string name="hint_provider_name">Provider name</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_services">Services offered</string>
+    <string name="hint_rating">Rating</string>
+    <string name="hint_opening_hours">Opening hours</string>
+    <string name="hint_website">Website (optional)</string>
+    <string name="hint_search_vehicles">Search by brand, model or registration</string>
+    <string name="hint_search_records">Search service records</string>
+    <string name="hint_search_expenses">Search expenses</string>
+    <string name="hint_search_providers">Search by name, area or service</string>
+    <string name="hint_search_users">Search by name or e-mail</string>
+    <string name="hint_search_admin_vehicles">Search vehicle, registration or owner</string>
+    <string name="hint_filter_vehicle">Vehicle</string>
+    <string name="hint_filter_category">Category</string>
+    <string name="hint_ask_assistant">Ask about your vehicle…</string>
+    <string name="hint_add_reminder">Tap to add a reminder</string>
+    <string name="helper_registration">Letters and numbers, e.g. ABC-123. Must be unique among your vehicles</string>
+    <string name="helper_photo_optional">Photo is optional</string>
+    <string name="helper_add_to_expenses">Creates a linked expense automatically</string>
+    <string name="helper_reminder_status">Status is calculated from the due date</string>
+    <string name="helper_services">Separate services with commas, e.g. Oil Change, Brakes</string>
+    <string name="helper_email_readonly">E-mail is your login and cannot be changed here</string>
+
+    <!-- Labels -->
+    <string name="label_full_name">Full name</string>
+    <string name="label_email">E-mail</string>
+    <string name="label_phone">Phone</string>
+    <string name="label_role">Role</string>
+    <string name="label_member_since">Member since</string>
+    <string name="label_vehicle">Vehicle</string>
+    <string name="label_vehicle_photo">Vehicle photo</string>
+    <string name="label_vehicle_type">Type</string>
+    <string name="label_model_year">Model year</string>
+    <string name="label_fuel_type">Fuel</string>
+    <string name="label_transmission">Transmission</string>
+    <string name="label_current_mileage">Mileage</string>
+    <string name="label_added_on">Added on</string>
+    <string name="label_recorded_on">Recorded on</string>
+    <string name="label_next_reminder">Next reminder</string>
+    <string name="label_category">Category</string>
+    <string name="label_date">Date</string>
+    <string name="label_service_date">Service date</string>
+    <string name="label_mileage_at_service">Mileage at service</string>
+    <string name="label_provider">Provider</string>
+    <string name="label_description">Description</string>
+    <string name="label_notes">Notes</string>
+    <string name="label_receipt">Receipt</string>
+    <string name="label_source">Source</string>
+    <string name="label_due_date">Due date</string>
+    <string name="label_due_mileage">Due mileage</string>
+    <string name="label_add_to_expenses">Also add to expenses</string>
+    <string name="label_reminder_completed">Completed</string>
+    <string name="label_address">Address</string>
+    <string name="label_services_offered">Services</string>
+    <string name="label_opening_hours">Opening hours</string>
+    <string name="label_provider_active">Currently available</string>
+    <string name="label_provider_demo">Sample / demo record (shows a DEMO badge)</string>
+    <!-- Shows the current month, e.g. "December 2026", above that month's total. -->
+    <string name="label_this_month">%1$s</string>
+    <string name="label_transactions">Transactions</string>
+    <string name="label_filtered_total">Total shown: %1$s</string>
+    <string name="label_upcoming_service">Upcoming service</string>
+    <string name="label_recent_maintenance">Recent maintenance</string>
+    <string name="source_manual">Added manually</string>
+    <string name="source_service_record">From a service record</string>
+    <string name="note_linked_expense">This expense was created from a service record. Amount, date and vehicle are kept in sync when that record is edited.</string>
+
+    <!-- Sections -->
+    <string name="section_vehicle_identity">Vehicle</string>
+    <string name="section_vehicle_specs">Specifications</string>
+    <string name="section_specifications">Specifications</string>
+    <string name="section_summary">Summary</string>
+    <string name="section_service_history">Recent services</string>
+    <string name="section_related">Related</string>
+    <string name="section_by_category">By category</string>
+    <string name="section_recent_transactions">Recent transactions</string>
+    <string name="section_maintenance_overview">Maintenance overview</string>
+    <string name="section_expense_overview">Expense overview</string>
+    <string name="section_quick_actions">Quick actions</string>
+    <string name="section_management">Management</string>
+    <string name="section_demo_data">Demo data</string>
+    <string name="section_recent_users">Recent users</string>
+    <string name="section_recent_vehicles">Recently added vehicles</string>
+
+    <!-- Lines with values -->
+    <string name="vehicle_meta">%1$d - %2$s - %3$s</string>
+    <string name="expense_meta">%1$s - %2$s</string>
+    <string name="record_date_mileage">%1$s - %2$s</string>
+    <string name="record_provider">at %1$s</string>
+    <string name="last_service_line">Last service: %1$s on %2$s</string>
+    <string name="next_service_line">%1$s - %2$s</string>
+    <string name="reminder_due_line">%1$s - %2$s</string>
+    <string name="owner_line">Owner: %1$s</string>
+    <string name="user_meta">Joined %1$s - %2$s</string>
+    <string name="chip_with_count">%1$s (%2$d)</string>
+    <string name="rating_value">%.1f</string>
+    <string name="due_today">Due today</string>
+    <string name="home_vehicles_header">My vehicles (%1$d)</string>
+    <string name="home_no_vehicles">No vehicles yet. Use Add Vehicle below to get started.</string>
+    <string name="no_service_history">No service records yet.</string>
+    <string name="no_upcoming_reminders">No upcoming reminders</string>
+    <string name="greeting_morning">Good morning,</string>
+    <string name="greeting_afternoon">Good afternoon,</string>
+    <string name="greeting_evening">Good evening,</string>
+    <string name="share_vehicle_text">Vehicle: %1$s\nRegistration: %2$s\nYear: %3$d\nFuel: %4$s\nMileage: %5$s\nService records: %6$d\n\nShared from AutoCare Hub</string>
+    <string name="shared_from_app">Shared from AutoCare Hub</string>
+    <string name="share_demo_disclaimer">Note: this is a sample listing for demonstration only, not a verified business.</string>
+
+    <!-- Statistics -->
+    <string name="stat_vehicles">Vehicles</string>
+    <string name="stat_service_records">Service records</string>
+    <string name="stat_total_expenses">Total expenses</string>
+    <string name="stat_upcoming_reminders">Upcoming reminders</string>
+    <string name="stat_users">Users</string>
+    <string name="stat_providers">Providers</string>
+    <string name="stat_reminders">Reminders</string>
+    <string name="stat_expense_entries">Expense entries</string>
+
+    <!-- Status -->
+    <string name="status_upcoming">Upcoming</string>
+    <string name="status_due">Due soon</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_completed">Completed</string>
+    <string name="provider_available">Available</string>
+    <string name="provider_unavailable">Unavailable</string>
+    <string name="filter_all">All</string>
+    <string name="filter_all_vehicles">All vehicles</string>
+    <string name="filter_all_categories">All categories</string>
+    <string name="role_user">User</string>
+    <string name="role_admin">Admin</string>
+    <string name="demo_badge">DEMO</string>
+
+    <!-- Empty / error states -->
+    <string name="state_error_title">Something went wrong</string>
+    <string name="empty_vehicles_title">No vehicles yet</string>
+    <string name="empty_vehicles_message">Add your first vehicle to start tracking its maintenance and expenses.</string>
+    <string name="empty_admin_vehicles_message">No user has added a vehicle yet.</string>
+    <string name="empty_need_vehicle_title">Add a vehicle first</string>
+    <string name="empty_need_vehicle_message">Records, expenses and reminders belong to a vehicle. Add one to continue.</string>
+    <string name="empty_records_title">No service records</string>
+    <string name="empty_records_message">Log oil changes, repairs and inspections to build your service history.</string>
+    <string name="empty_expenses_title">No expenses yet</string>
+    <string name="empty_expenses_message">Add fuel, repair, insurance and other costs to see where your money goes.</string>
+    <string name="empty_reminders_title">No reminders</string>
+    <string name="empty_reminders_message">Create reminders so you never miss a service, insurance renewal or token tax.</string>
+    <string name="empty_providers_title">No service providers</string>
+    <string name="empty_providers_message">The directory is empty. An admin can add providers.</string>
+    <string name="empty_providers_admin_message">Add a provider, or use Admin Panel > Add demo providers for clearly labelled sample data.</string>
+    <string name="empty_users_title">No users</string>
+    <string name="empty_users_message">Registered users will appear here.</string>
+    <string name="empty_search_title">No matches</string>
+    <string name="empty_search_message">Try a different search term.</string>
+    <string name="empty_filter_message">Nothing matches the selected filters.</string>
+
+    <!-- Validation and errors -->
+    <string name="error_required">This field is required</string>
+    <string name="error_invalid_email">Enter a valid e-mail address</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_invalid_amount">Enter an amount greater than 0</string>
+    <string name="error_invalid_mileage">Enter a valid mileage (0 or more)</string>
+    <string name="error_invalid_year">Enter a year between 1950 and next year</string>
+    <string name="error_invalid_rating">Rating must be between 0 and 5</string>
+    <string name="error_select_vehicle">Select a vehicle</string>
+    <string name="error_select_date">Select a date</string>
+    <string name="error_services_required">Enter at least one service</string>
+    <string name="error_duplicate_registration">You already have a vehicle with this registration number</string>
+    <string name="error_empty_message">Type a question first</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_network">No internet connection. Check your network and try again.</string>
+    <string name="error_permission_denied">You do not have permission to do that.</string>
+    <string name="error_not_found">This item no longer exists.</string>
+    <string name="error_database">Could not reach the database. Please try again.</string>
+    <string name="error_index_required">A Firestore index is required for this query. See the setup guide.</string>
+    <string name="error_invalid_argument">Some data was invalid and could not be saved.</string>
+    <string name="error_invalid_credentials">Incorrect e-mail or password.</string>
+    <string name="error_email_in_use">An account with this e-mail already exists.</string>
+    <string name="error_weak_password">Choose a stronger password (8 or more characters, with letters and numbers).</string>
+    <string name="error_account_disabled">This account has been disabled.</string>
+    <string name="error_too_many_requests">Too many attempts. Please wait a moment and try again.</string>
+    <string name="error_session_expired">Your session has expired. Please sign in again.</string>
+    <string name="error_upload_failed">The image could not be uploaded.</string>
+    <string name="error_storage_permission">You do not have permission to upload this file.</string>
+    <string name="error_admin_only">This section is only available to administrators.</string>
+    <string name="error_cannot_demote_self">You cannot remove your own admin role.</string>
+    <string name="error_cannot_delete_self">You cannot delete your own account data here.</string>
+    <string name="error_no_app">No app found to handle this action.</string>
+    <string name="error_no_dialer">No phone app is available on this device.</string>
+    <string name="error_no_maps">No maps app or browser is available.</string>
+    <string name="error_no_browser">No browser is available.</string>
+    <string name="error_no_email_app">No e-mail app is available.</string>
+
+    <!-- Confirmations -->
+    <string name="confirm_logout">Are you sure you want to log out?</string>
+    <string name="confirm_delete_vehicle">This also deletes all service records, expenses and reminders for this vehicle. This cannot be undone.</string>
+    <string name="confirm_admin_delete_vehicle">This deletes the vehicle and all of its records, expenses and reminders for its owner. This cannot be undone.</string>
+    <string name="confirm_delete_record">The linked expense (if any) will also be deleted.</string>
+    <string name="confirm_delete_expense">This expense will be permanently deleted.</string>
+    <string name="confirm_delete_reminder">This reminder will be permanently deleted.</string>
+    <string name="confirm_delete_provider">This provider will be removed from the directory for all users.</string>
+    <string name="confirm_delete_user">All of this user\'s vehicles, records, expenses, reminders and images will be deleted. Their sign-in account must be removed separately in the Firebase Console.</string>
+    <string name="confirm_send_reset">We will e-mail you a secure link to set a new password.</string>
+    <string name="confirm_clear_conversation">Remove all messages from this conversation?</string>
+    <string name="confirm_seed_demo">Adds 5 clearly labelled sample providers (DEMO badge, placeholder phone numbers). They are not real businesses.</string>
+    <string name="confirm_remove_demo">Deletes every provider marked as demo data.</string>
+
+    <!-- Messages -->
+    <string name="msg_registered">Account created. Welcome!</string>
+    <string name="msg_reset_sent">Password reset e-mail sent. Check your inbox.</string>
+    <string name="msg_profile_updated">Profile updated</string>
+    <string name="msg_vehicle_saved">Vehicle saved</string>
+    <string name="msg_vehicle_deleted">Vehicle deleted</string>
+    <string name="msg_record_saved">Service record saved</string>
+    <string name="msg_record_deleted">Service record deleted</string>
+    <string name="msg_expense_saved">Expense saved</string>
+    <string name="msg_expense_deleted">Expense deleted</string>
+    <string name="msg_reminder_saved">Reminder saved</string>
+    <string name="msg_reminder_deleted">Reminder deleted</string>
+    <string name="msg_reminder_completed">Reminder marked as completed</string>
+    <string name="msg_provider_saved">Provider saved</string>
+    <string name="msg_provider_deleted">Provider deleted</string>
+    <string name="msg_demo_seeded">Demo providers added</string>
+    <string name="msg_demo_already_present">Demo providers are already present</string>
+    <string name="msg_demo_removed">Demo providers removed</string>
+    <string name="msg_user_updated">User updated</string>
+    <string name="msg_user_deleted">User data deleted</string>
+    <string name="msg_copied">Copied to clipboard</string>
+    <string name="msg_checking_reminders">Checking reminders in the background…</string>
+    <string name="msg_notifications_off">Turn on reminder notifications first</string>
+    <string name="msg_notifications_denied">Notifications are blocked. You can allow them in system settings.</string>
+    <string name="msg_permission_denied">Notification permission was not granted</string>
+
+    <!-- Providers -->
+    <string name="providers_demo_notice">Listings marked DEMO are sample data for this student project, not verified businesses. Confirm details before visiting.</string>
+
+    <!-- Assistant -->
+    <string name="assistant_title">Vehicle Care Assistant</string>
+    <string name="assistant_demo_badge">Rule-based demo - not a real AI</string>
+    <string name="assistant_typing">Assistant is typing…</string>
+
+    <!-- Settings -->
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_reminder_notifications">Reminder notifications</string>
+    <string name="settings_notifications_explained">The app checks your reminders about every 12 hours in the background (WorkManager) and alerts you about due and overdue items. Android may delay these checks to save battery. Server push reminders need the optional Cloud Function described in the setup guide.</string>
+    <string name="notification_status_on">On - you will be alerted about due and overdue reminders</string>
+    <string name="notification_status_off">Off</string>
+    <string name="notification_status_no_permission">Permission needed - allow notifications for AutoCare Hub</string>
+    <string name="push_token_title">FCM push token</string>
+    <string name="push_token_message">Use this token in Firebase Console > Messaging > Send test message to test push notifications on this device:\n\n%1$s</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_about_help">About and help</string>
+    <string name="about_message">AutoCare Hub %1$s\n\nA vehicle maintenance, expense and reminder manager built with Kotlin, XML layouts and Firebase.\n\nTeam AutoSync - IST Islamabad\nMudasir Ahmed (240201031) - Team Lead\nM. Hamza Tariq (240201055)\nHassan Ali (240201075)\n\nMobile Application Development semester project.</string>
+    <string name="help_message">- Add a vehicle first; records, expenses and reminders belong to a vehicle.\n- Turn on "Also add to expenses" when logging a service to track its cost automatically.\n- Reminders become "Due soon" 7 days before the due date.\n- Pull down on a list to refresh it.\n- Provider listings marked DEMO are sample data.\n\nFor more help, e-mail the support address below.</string>
+    <string name="support_email">support@example.com</string>
+    <string name="support_subject">AutoCare Hub support request</string>
+
+    <!-- Admin -->
+    <string name="admin_panel">Admin Panel</string>
+    <string name="admin_panel_subtitle">System overview and management</string>
+    <string name="demo_data_explained">Adds 5 sample providers marked DEMO with placeholder phone numbers, so the directory can be demonstrated. They are not real businesses.</string>
+    <string name="role_change_note">Only admins can change roles. Firestore security rules enforce this on the server.</string>
+    <string name="role_self_note">This is your own account. You cannot change your own role or delete your own data here; ask another admin.</string>
+    <string name="session_expired">Your session has ended. Please log in again.</string>
+    <string name="delete_user_note">Deletes Firestore data and images. The Firebase Authentication account must be deleted in the Firebase Console.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_id">reminders</string>
+    <string name="notification_channel_name">Maintenance reminders</string>
+    <string name="notification_channel_description">Alerts for due and overdue vehicle maintenance reminders</string>
+    <string name="notification_due_title">Due soon: %1$s</string>
+    <string name="notification_overdue_title">Overdue: %1$s</string>
+    <string name="notification_body">%1$s - %2$s</string>
+    <string name="notification_test_title">AutoCare Hub test alert</string>
+    <string name="notification_test_body">Notifications are working on this device.</string>
+
+    <!-- Plurals -->
+    <plurals name="due_in_days">
+        <item quantity="one">Due in %d day</item>
+        <item quantity="other">Due in %d days</item>
+    </plurals>
+    <plurals name="overdue_by_days">
+        <item quantity="one">Overdue by %d day</item>
+        <item quantity="other">Overdue by %d days</item>
+    </plurals>
+    <plurals name="overdue_reminders">
+        <item quantity="one">%d reminder is overdue</item>
+        <item quantity="other">%d reminders are overdue</item>
+    </plurals>
+    <plurals name="user_count">
+        <item quantity="one">%d user</item>
+        <item quantity="other">%d users</item>
+    </plurals>
+    <plurals name="vehicle_count">
+        <item quantity="one">%d vehicle</item>
+        <item quantity="other">%d vehicles</item>
+    </plurals>
+    <plurals name="provider_count">
+        <item quantity="one">%d provider</item>
+        <item quantity="other">%d providers</item>
+    </plurals>
+
+    <!-- Assistant suggestion chips -->
+    <string-array name="assistant_suggestions">
+        <item>When should I change engine oil?</item>
+        <item>Why is my car overheating?</item>
+        <item>How often should I check tyre pressure?</item>
+        <item>What does the check engine light mean?</item>
+        <item>How can I improve fuel average?</item>
+        <item>What should I check before a long journey?</item>
+    </string-array>
+    <string name="hint_country">Country</string>
+    <string name="helper_phone_example">Example: %1$s</string>
+    <string name="error_choose_country">Choose a country from the list</string>
+    <string name="error_invalid_phone_for">Not a valid phone number for %1$s</string>
+    <string name="error_name_length">Name must be 2 to 100 characters</string>
+    <string name="error_name_chars">Use letters, spaces, dots, apostrophes or hyphens only</string>
+    <string name="error_password_rule">Use 8 to 128 characters, with at least one letter and one number</string>
+    <string name="error_invalid_registration">Use 2 to 20 letters, numbers, spaces or hyphens, including at least one number</string>
+    <string name="error_image_save">The photo could not be saved. Try a different picture.</string>
+</resources>

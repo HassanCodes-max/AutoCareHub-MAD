@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navigation drawer: every module is reachable from here. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/group_main" android:checkableBehavior="single">
+        <item android:id="@+id/drawer_home" android:icon="@drawable/ic_home" android:title="@string/nav_home" />
+        <item android:id="@+id/drawer_vehicles" android:icon="@drawable/ic_car" android:title="@string/title_my_vehicles" />
+        <item android:id="@+id/drawer_service" android:icon="@drawable/ic_build" android:title="@string/title_service_history" />
+        <item android:id="@+id/drawer_expenses" android:icon="@drawable/ic_wallet" android:title="@string/title_expenses" />
+        <item android:id="@+id/drawer_reminders" android:icon="@drawable/ic_bell" android:title="@string/title_reminders" />
+        <item android:id="@+id/drawer_providers" android:icon="@drawable/ic_store" android:title="@string/title_providers" />
+        <item android:id="@+id/drawer_assistant" android:icon="@drawable/ic_assistant" android:title="@string/title_assistant" />
+    </group>
+    <group android:id="@+id/group_account" android:checkableBehavior="single">
+        <item android:id="@+id/drawer_profile" android:icon="@drawable/ic_person" android:title="@string/title_profile" />
+        <item android:id="@+id/drawer_settings" android:icon="@drawable/ic_settings" android:title="@string/title_settings" />
+        <item android:id="@+id/drawer_admin" android:icon="@drawable/ic_shield" android:title="@string/title_admin" android:visible="false" />
+    </group>
+    <group android:id="@+id/group_logout">
+        <item android:id="@+id/drawer_logout" android:icon="@drawable/ic_logout" android:title="@string/action_logout" />
+    </group>
+</menu>

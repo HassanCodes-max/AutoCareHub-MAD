@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DEBUG builds only (used with the optional Firebase Emulator Suite):
+    - Android 17+ blocks apps from reaching local-network addresses such as 10.0.2.2
+      unless ACCESS_LOCAL_NETWORK is granted. Grant it with:
+        adb shell pm grant com.autosync.autocarehub android.permission.ACCESS_LOCAL_NETWORK
+    - The emulators speak plain HTTP, allowed only for 10.0.2.2 / localhost.
+    Release builds contain neither the permission nor the cleartext exception.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>

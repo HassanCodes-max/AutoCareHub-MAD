@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom navigation: the five most-used sections. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_home" android:title="@string/nav_home" />
+    <item android:id="@+id/nav_vehicles" android:icon="@drawable/ic_car" android:title="@string/nav_vehicles" />
+    <item android:id="@+id/nav_service" android:icon="@drawable/ic_build" android:title="@string/nav_service" />
+    <item android:id="@+id/nav_expenses" android:icon="@drawable/ic_wallet" android:title="@string/nav_expenses" />
+    <item android:id="@+id/nav_reminders" android:icon="@drawable/ic_bell" android:title="@string/nav_reminders" />
+</menu>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable statistic card: icon, big number and caption. Used in rows on Home, Vehicle details and Admin;
+     match_parent height keeps every card in a wrap_content row the same height. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.AutoCare.Card.ListItem"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/space_xs"
+    android:layout_weight="1"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_sm"
+        android:paddingTop="@dimen/space_md"
+        android:paddingEnd="@dimen/space_sm"
+        android:paddingBottom="@dimen/space_md">
+
+        <ImageView
+            android:id="@+id/iv_icon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_icon_badge"
+            android:contentDescription="@null"
+            android:padding="@dimen/space_sm"
+            app:tint="@color/primary" />
+
+        <TextView
+            android:id="@+id/tv_value"
+            style="@style/Text.AutoCare.Stat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:maxLines="1"
+            android:text="@string/placeholder_dash" />
+
+        <TextView
+            android:id="@+id/tv_label"
+            style="@style/Text.AutoCare.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            app:autoSizeMaxTextSize="@dimen/text_caption"
+            app:autoSizeMinTextSize="10sp"
+            app:autoSizeStepGranularity="1sp"
+            app:autoSizeTextType="uniform" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

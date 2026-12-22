@@ -1,0 +1,219 @@
+rules_version = '2';
+
+// =====================================================================
+// AutoCare Hub - Cloud Firestore security rules
+// ---------------------------------------------------------------------
+// * Every user can only read and write their OWN documents
+//   (vehicles, serviceRecords, expenses, reminders all carry userId).
+// * A normal user can never give themselves the admin role: the role is
+//   fixed to "user" on create and cannot be changed by the owner.
+// * Admin powers are checked HERE on the server, not only in Kotlin.
+// * Anything not matched below is denied by default.
+// Deploy:  firebase deploy --only firestore:rules
+// =====================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helper functions ----------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Admin = custom claim "admin" (optional, set with the Admin SDK) OR
+    // role == "admin" in the caller's own users document (set in the Console).
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.get('admin', false) == true ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+      );
+    }
+
+    // The existing document belongs to the caller.
+    function ownsExisting() {
+      return isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // The new document is being created for the caller.
+    function createsOwn() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // An update may not move a document to another user.
+    function keepsOwner() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    function isNonEmptyString(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    function isNonNegativeNumber(value) {
+      return value is number && value >= 0;
+    }
+
+    function isOptionalString(data, field, maxLength) {
+      return !(field in data) || data[field] == null ||
+        (data[field] is string && data[field].size() <= maxLength);
+    }
+
+    // Photo field: empty, a Firebase Storage download URL, or (free Spark plan fallback)
+    // a compact JPEG stored in the document as "data:image/jpeg;base64,...", capped at
+    // maxInline characters so documents stay far below Firestore's 1 MiB limit.
+    // Inline images: only the 23-character prefix is compared, so the rule never runs a
+    // regex over the whole (up to 310,000 character) image text.
+    function isOptionalImage(data, field, maxInline) {
+      return !(field in data) || data[field] == null ||
+        (data[field] is string && (
+          (data[field].size() <= 2048 && data[field].matches('https?://.+')) ||
+          (data[field].size() > 23 && data[field].size() <= maxInline &&
+           data[field][0:23] == 'data:image/jpeg;base64,')
+        ));
+    }
+
+    // Phone in international E.164 form, e.g. +923001234567 (the app validates the
+    // number for the chosen country first). An empty string means "not set".
+    function isValidPhone(value) {
+      return value is string && (value == '' || value.matches('[+][1-9][0-9]{6,14}'));
+    }
+
+    function isValidFullName(value) {
+      return value is string && value.size() >= 2 && value.size() <= 100;
+    }
+
+    // Checks a users/{uid} field only when the write touches it, so older documents
+    // (and fcmToken-only updates) are not rejected because of legacy values.
+    function changedOk(field, ok) {
+      return !(field in request.resource.data.diff(resource.data).affectedKeys()) || ok;
+    }
+
+    function validUserUpdate(d) {
+      return changedOk('fullName', isValidFullName(d.fullName)) &&
+        changedOk('phone', isValidPhone(d.phone)) &&
+        changedOk('profileImageUrl', isOptionalImage(d, 'profileImageUrl', 70000));
+    }
+
+    // ---------- Data validation ----------
+    function validVehicle(d) {
+      return isNonEmptyString(d.brand, 50) &&
+        isNonEmptyString(d.model, 50) &&
+        isNonEmptyString(d.registrationNumber, 20) &&
+        d.year is int && d.year >= 1950 && d.year <= 2100 &&
+        isNonNegativeNumber(d.mileage) &&
+        isOptionalImage(d, 'imageUrl', 170000);
+    }
+
+    function validServiceRecord(d) {
+      return isNonEmptyString(d.vehicleId, 128) &&
+        isNonEmptyString(d.serviceType, 60) &&
+        d.serviceDate is timestamp &&
+        isNonNegativeNumber(d.mileage) &&
+        isNonNegativeNumber(d.cost) &&
+        isOptionalString(d, 'notes', 1000);
+    }
+
+    function validExpense(d) {
+      return isNonEmptyString(d.vehicleId, 128) &&
+        isNonEmptyString(d.title, 100) &&
+        isNonEmptyString(d.category, 60) &&
+        d.amount is number && d.amount > 0 &&
+        d.expenseDate is timestamp &&
+        isOptionalImage(d, 'receiptUrl', 310000);
+    }
+
+    function validReminder(d) {
+      return isNonEmptyString(d.vehicleId, 128) &&
+        isNonEmptyString(d.title, 100) &&
+        d.dueDate is timestamp &&
+        d.status in ['upcoming', 'due', 'overdue', 'completed'] &&
+        (!('dueMileage' in d) || d.dueMileage == null || isNonNegativeNumber(d.dueMileage));
+    }
+
+    // ---------- users/{uid} ----------
+    match /users/{uid} {
+      // Owner or admin can read one profile; only admins can list all users.
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+
+      // Registration: a user creates only their own profile, always as "user".
+      allow create: if isSelf(uid) &&
+        request.resource.data.uid == uid &&
+        request.resource.data.role == 'user' &&
+        isValidFullName(request.resource.data.fullName) &&
+        isValidPhone(request.resource.data.phone) &&
+        isOptionalImage(request.resource.data, 'profileImageUrl', 70000);
+
+      // The owner may change only these fields - never "role" or "email".
+      allow update: if (isSelf(uid) &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['fullName', 'phone', 'profileImageUrl', 'fcmToken', 'updatedAt']) &&
+          validUserUpdate(request.resource.data))
+        // Admins may edit name, phone and role.
+        || (isAdmin() &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['fullName', 'phone', 'role', 'updatedAt']) &&
+          request.resource.data.role in ['user', 'admin'] &&
+          validUserUpdate(request.resource.data));
+
+      allow delete: if isAdmin();
+    }
+
+    // ---------- vehicles/{vehicleId} ----------
+    match /vehicles/{vehicleId} {
+      // resource == null lets the app show "not found" for a deleted item.
+      allow get: if isSignedIn() && (resource == null || ownsExisting() || isAdmin());
+      allow list: if ownsExisting() || isAdmin();
+      allow create: if createsOwn() && validVehicle(request.resource.data);
+      allow update: if ownsExisting() && keepsOwner() && validVehicle(request.resource.data);
+      allow delete: if ownsExisting() || isAdmin();
+    }
+
+    // ---------- serviceRecords/{recordId} ----------
+    match /serviceRecords/{recordId} {
+      allow get: if isSignedIn() && (resource == null || ownsExisting() || isAdmin());
+      allow list: if ownsExisting() || isAdmin();
+      allow create: if createsOwn() && validServiceRecord(request.resource.data);
+      allow update: if ownsExisting() && keepsOwner() && validServiceRecord(request.resource.data);
+      allow delete: if ownsExisting() || isAdmin();
+    }
+
+    // ---------- expenses/{expenseId} ----------
+    match /expenses/{expenseId} {
+      allow get: if isSignedIn() && (resource == null || ownsExisting() || isAdmin());
+      allow list: if ownsExisting() || isAdmin();
+      allow create: if createsOwn() && validExpense(request.resource.data);
+      allow update: if ownsExisting() && keepsOwner() && validExpense(request.resource.data);
+      allow delete: if ownsExisting() || isAdmin();
+    }
+
+    // ---------- reminders/{reminderId} ----------
+    match /reminders/{reminderId} {
+      allow get: if isSignedIn() && (resource == null || ownsExisting() || isAdmin());
+      allow list: if ownsExisting() || isAdmin();
+      allow create: if createsOwn() && validReminder(request.resource.data);
+      allow update: if ownsExisting() && keepsOwner() && validReminder(request.resource.data);
+      allow delete: if ownsExisting() || isAdmin();
+    }
+
+    // ---------- serviceProviders/{providerId} ----------
+    // Shared directory: every signed-in user can read; only admins can write.
+    match /serviceProviders/{providerId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() &&
+        isNonEmptyString(request.resource.data.name, 100) &&
+        isNonEmptyString(request.resource.data.address, 200) &&
+        isValidPhone(request.resource.data.phone) &&
+        request.resource.data.services is list &&
+        (!('rating' in request.resource.data) || request.resource.data.rating == null ||
+          (request.resource.data.rating is number &&
+           request.resource.data.rating >= 0 && request.resource.data.rating <= 5));
+      allow delete: if isAdmin();
+    }
+
+    // Everything else is denied (no match = no access).
+  }
+}

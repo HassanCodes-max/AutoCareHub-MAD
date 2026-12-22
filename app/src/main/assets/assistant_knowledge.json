@@ -1,0 +1,97 @@
+{
+  "intro": "Hi! I am the AutoCare Hub demo assistant. I am a rule-based helper that runs on your phone - I am NOT connected to a live AI service. Ask me about oil changes, overheating, warning lights, tyres, brakes, batteries, fuel economy or trip preparation. For any serious problem, please visit a qualified mechanic.",
+  "fallback": "I am a simple demo assistant, so I can only answer common maintenance topics. Try asking about: engine oil, overheating, check-engine light, tyres, brakes, battery, coolant, fuel efficiency, long-journey checks or a regular maintenance schedule. For anything specific to your vehicle, check the owner's manual or ask a qualified mechanic.",
+  "safetyNote": "Safety note: this is general guidance only. If a warning light is on, you notice smoke, burning smells, fluid leaks or unusual noises, stop safely and have the vehicle inspected by a qualified professional. Never ignore a warning light.",
+  "topics": [
+    {
+      "id": "greeting",
+      "keywords": ["hello", "hi", "salam", "assalam", "hey", "good morning", "good evening"],
+      "serious": false,
+      "answer": "Hello! How can I help with your vehicle today? You can tap one of the suggested questions or type your own."
+    },
+    {
+      "id": "thanks",
+      "keywords": ["thank", "thanks", "shukriya"],
+      "serious": false,
+      "answer": "You're welcome! Remember to log your services in AutoCare Hub so you always know when the next one is due."
+    },
+    {
+      "id": "oil",
+      "keywords": ["oil", "engine oil", "oil change", "lubricant", "oil filter"],
+      "serious": false,
+      "answer": "Engine oil: most modern petrol cars need an oil and filter change every 5,000-10,000 km or every 6-12 months, whichever comes first. Older engines, dusty roads, short trips and heavy traffic count as 'severe use' and need shorter intervals. Always follow the interval and oil grade in your owner's manual. Check the dipstick monthly with the engine cold and the car on level ground. Tip: add an 'Oil Change' reminder in AutoCare Hub after each service."
+    },
+    {
+      "id": "overheating",
+      "keywords": ["overheat", "overheating", "temperature", "hot engine", "temperature gauge", "radiator"],
+      "serious": true,
+      "answer": "Engine overheating is serious. Common causes include low coolant, a coolant leak, a faulty thermostat, a failing water pump, a blocked radiator or a broken radiator fan. If the gauge rises: turn off the A/C, pull over safely and switch off the engine. Do NOT open the radiator cap while the engine is hot - pressurised coolant can cause severe burns. Let it cool fully, then have the cooling system inspected before driving far."
+    },
+    {
+      "id": "coolant",
+      "keywords": ["coolant", "antifreeze", "water level"],
+      "serious": false,
+      "answer": "Coolant keeps the engine at a safe temperature. Check the level in the expansion tank (between MIN and MAX) only when the engine is cold. Use the coolant type recommended in the manual and replace it at the interval the manufacturer specifies (often every 2-5 years). A level that keeps dropping indicates a leak that should be inspected."
+    },
+    {
+      "id": "journey",
+      "keywords": ["long journey", "long trip", "road trip", "travel", "journey", "before a trip", "highway"],
+      "serious": false,
+      "answer": "Before a long journey check: 1) tyre pressure (including the spare) and tread depth, 2) engine oil and coolant levels, 3) brake performance and brake fluid, 4) all lights and indicators, 5) wipers and washer fluid, 6) battery terminals, 7) documents - registration, insurance and licence, 8) an emergency kit with warning triangle, first aid and water. If a service is due soon, get it done before you travel."
+    },
+    {
+      "id": "check_engine",
+      "keywords": ["check engine", "check-engine", "engine light", "warning light", "mil", "dashboard light", "engine warning"],
+      "serious": true,
+      "answer": "A check-engine (malfunction) light means the engine computer has detected a fault. It can be something minor such as a loose fuel cap, or something serious such as a misfire or sensor failure. A steady light means have it diagnosed soon; a flashing light usually indicates a severe misfire - reduce speed and get the vehicle checked as soon as possible to avoid damage. A workshop can read the stored fault code with an OBD-II scanner. Never assume a warning light can be safely ignored."
+    },
+    {
+      "id": "fuel",
+      "keywords": ["fuel", "mileage", "fuel efficiency", "fuel economy", "petrol consumption", "average", "save fuel"],
+      "serious": false,
+      "answer": "To improve fuel efficiency: keep tyres at the recommended pressure, accelerate and brake smoothly, keep a steady speed, avoid long idling, remove unnecessary weight and roof racks, use the A/C sensibly and keep up with servicing (air filter, spark plugs, oil). Log fuel purchases as 'Fuel' expenses in AutoCare Hub to see your monthly fuel spending."
+    },
+    {
+      "id": "schedule",
+      "keywords": ["regular maintenance", "maintenance schedule", "service schedule", "regularly", "routine", "what maintenance"],
+      "serious": false,
+      "answer": "A typical routine (always confirm with your manual): monthly - check tyre pressure, oil, coolant, lights; every 5,000-10,000 km - oil and filter change; every 10,000-20,000 km - air filter, tyre rotation, brake inspection; yearly - full inspection, battery test, A/C check; every 2-3 years - brake fluid and coolant replacement. Use AutoCare Hub reminders to schedule each item."
+    },
+    {
+      "id": "brakes",
+      "keywords": ["brake", "brakes", "braking", "squeal", "brake pad", "brake fluid"],
+      "serious": true,
+      "answer": "Warning signs of brake problems: squealing or grinding noises, a soft or spongy pedal, the car pulling to one side, vibration when braking or the brake warning light. Brake pads are usually inspected every 10,000-20,000 km. Brakes are safety-critical - if you notice any of these signs, have them inspected by a qualified mechanic promptly rather than attempting a repair yourself."
+    },
+    {
+      "id": "tyres",
+      "keywords": ["tyre", "tire", "tyres", "tires", "pressure", "puncture", "tread", "alignment", "wheel"],
+      "serious": false,
+      "answer": "Tyres: check pressure monthly when the tyres are cold, using the values on the door-pillar sticker or manual. Replace tyres when the tread is near the wear indicators (about 1.6 mm) or if you see cracks, bulges or uneven wear. Rotate tyres roughly every 10,000 km and get an alignment check if the car pulls to one side or the steering wheel is off-centre."
+    },
+    {
+      "id": "battery",
+      "keywords": ["battery", "won't start", "wont start", "not starting", "dead battery", "jump start", "starting problem"],
+      "serious": false,
+      "answer": "Battery: most car batteries last about 2-5 years. Signs of a weak battery include slow cranking, dim lights and a battery warning light. Keep terminals clean and tight. If the car will not start, a workshop can test the battery and charging system - repeated flat batteries can mean an alternator or electrical fault rather than just an old battery."
+    },
+    {
+      "id": "ac",
+      "keywords": ["ac", "a/c", "air conditioning", "air conditioner", "cooling not working", "cabin"],
+      "serious": false,
+      "answer": "If the A/C is weak, common causes are a clogged cabin air filter, low refrigerant or a faulty compressor/fan. Replace the cabin filter as recommended (often yearly). Refrigerant handling requires proper equipment, so recharging and leak testing should be done by an A/C technician."
+    },
+    {
+      "id": "smoke",
+      "keywords": ["smoke", "burning smell", "smell", "leak", "leaking", "fire", "steam"],
+      "serious": true,
+      "answer": "Smoke, steam, a burning smell or fluid leaks can indicate a serious problem. Pull over safely, switch off the engine and move away from the vehicle if you see smoke or flames. Do not continue driving. Contact a qualified mechanic or roadside assistance to inspect the vehicle before it is used again."
+    },
+    {
+      "id": "transmission",
+      "keywords": ["gear", "gearbox", "transmission", "clutch", "shifting"],
+      "serious": true,
+      "answer": "Transmission warning signs include slipping gears, delayed or harsh shifting, a burning smell, grinding noises or fluid leaks. For manual cars, a slipping or high-biting clutch may need adjustment or replacement. Transmission problems get expensive if ignored, so book an inspection with a qualified mechanic."
+    }
+  ]
+}
